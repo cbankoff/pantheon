@@ -11,15 +11,36 @@ blender --background models/studio-template.blend --disable-autoexec \
 
 This writes an editable Blender file and six STLs under **dist/rebuild/**. Add `-- --inspection` to render the nesting and oculus inspection views as well. After verifying a new build, copy its STLs into **dist/STL** to prepare an updated release package.
 
-## Package a release
+## Version a release
 
-Place the six verified STLs in **dist/STL** and the two verified Bambu Studio projects in **dist/Bambu Studio**. Create the combined release bundle with:
+Use a tag in the form **vMAJOR.MINOR.PATCH**. Start at **v0.1.0**. Bump the patch for corrections and print-profile refinements, the minor version for compatible additions, and the major version for changes that break compatibility with previously printed parts or change the core rules.
+
+Start from a clean commit on **main**. Verify that every plate slices and that the STLs match the model at that commit.
+
+## Build the ZIP
+
+Place the six verified STLs in **dist/STL** and **Roman Rows - P1S.3mf** in **dist/roman-rows-print-files/**. Run these commands from the repository root, changing the tag for each release.
 
 ```sh
+tag=v0.1.0
 python3 scripts/package_prints.py --include-bambu
+cp dist/roman-rows-print-files.zip "dist/roman-rows-${tag}.zip"
+unzip -t "dist/roman-rows-${tag}.zip"
 ```
 
-Attach **dist/roman-rows-print-files.zip** to the GitHub release. It contains the two Bambu Studio projects, two STL plates, four individual STLs, and the print notes. Run the same command without `--include-bambu` to create **dist/roman-rows-stls.zip** with the raw STL files and print notes. [GitHub’s guidance on distributing large files](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github#distributing-large-binaries)
+The ZIP opens to one P1S project at the root, beside **STL/** and the print notes. The project has separate red, blue, and black plates. Run the packager without `--include-bambu` for a separate STL-only download.
+
+## Send the ZIP to GitHub Releases
+
+Create and push the annotated tag from the same commit used to build the ZIP. The ZIP is a release attachment.
+
+```sh
+git tag -a "$tag" -m "Roman Rows $tag"
+git push origin "$tag"
+gh release create "$tag" "dist/roman-rows-${tag}.zip"   --repo cbankoff/pantheon --verify-tag --draft   --title "Roman Rows $tag" --generate-notes
+```
+
+Review the draft on [GitHub Releases](https://github.com/cbankoff/pantheon/releases), summarize the changes, and publish it when the ZIP is ready for download. The GitHub CLI account needs write access to the repository to upload a release asset. You can also create the draft and attach the ZIP through GitHub’s web interface using the same pushed tag. [GitHub release documentation](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository)
 
 ## Project layout
 

@@ -8,9 +8,17 @@
 
 The openings are Exact Boolean cuts through the hemispherical dome. Each opening has a straight vertical wall up to the spherical surface. Inside, each roof tapers at up to 42° from vertical and ends at the opening. In the Blender file, open **Nesting Inspection** to inspect the three stacked rims from above. The sharp line where the dome meets the bore tapers below the nominal 2.0 mm wall threshold locally. This is the edge to inspect on a test print.
 
-## Bambu Studio projects
+## Bambu Studio project
 
-Open the **Roman Rows - Player Pieces - A1 Mini.3mf** project to print one set in red and another in blue. Use **Roman Rows - Board Sticks - A1 Mini.3mf** for the black rails. Both projects use Generic PLA and the A1 mini 0.4 mm nozzle profile. The player project has 0.16 mm layers, four walls, and 15% infill. The board project has 0.20 mm layers. Supports are off in both.
+Open **Roman Rows - P1S.3mf** as a project. It uses the Bambu Lab P1S 0.4 mm nozzle preset, Textured PEI Plate, and Bambu PLA Basic. Match the saved colors to your loaded filament before sending each plate to print.
+
+| Plate | Filament | Parts | Layer height | Walls |
+|---|---|---:|---:|---:|
+| Red Player Pieces | Red PLA | 9 | 0.16 mm | 4 |
+| Blue Player Pieces | Blue PLA | 9 | 0.16 mm | 4 |
+| Black Board Sticks | Black PLA | 4 | 0.20 mm | 2 |
+
+Supports are off on all three plates.
 
 ## Raw STLs
 
