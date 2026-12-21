@@ -153,7 +153,7 @@ def grid_mark(c, x, y, scale):
         c.roundRect(x + col*step, H-y-row*step-6*scale, 6*scale, 6*scale, 1.1*scale, fill=1, stroke=0)
 
 
-def background(c, page):
+def background(c):
     c.setFillColor(HexColor(DARK_VIOLET))
     c.rect(0, 0, W, H, stroke=0, fill=1)
     c.setLineWidth(0.45)
@@ -168,7 +168,6 @@ def background(c, page):
     label(c, 36, 772, "ROMAN ROWS", 9, MONO, SOFT)
     label(c, 208, 772, "github.com/cbankoff/pantheon", 9, MONO, SOFT)
     c.linkURL("https://github.com/cbankoff/pantheon", (206, H-776, 379, H-760), relative=0)
-    label(c, 545, 772, f"{page} / 2", 9, MONO, SOFT)
 
 
 def headline(c, x, baseline, value, size):
@@ -184,85 +183,67 @@ def headline(c, x, baseline, value, size):
     c.restoreState()
 
 
-def first_page(c):
-    background(c, 1)
-    label(c, 37, 44, "PRINT GUIDE  /  P1S", 11, MONO, CYAN)
-    headline(c, 34, 103, "ROMAN ROWS", 55)
-    grid_mark(c, 515, 60, 2.5)
-    label(c, 37, 129, "A nesting twist on tic-tac-toe.", 15, BOLD, SOFT)
+def print_page(c):
+    background(c)
+    label(c, 36, 34, "PRINT GUIDE  /  P1S", 10, MONO, CYAN)
+    headline(c, 34, 86, "ROMAN ROWS", 52)
+    grid_mark(c, 518, 43, 2.35)
+    label(c, 37, 110, "A nesting twist on tic-tac-toe.", 13.5, BOLD, SOFT)
 
     hero = Image.open(RENDERS / "midgame.png")
     hero = hero.crop((0, 155, hero.width, 810))
-    card(c, 36, 150, 540, 226, CREAM, radius=17, stroke=PINK)
-    image_card(c, hero, 43, 157, 526, 212, radius=12)
+    card(c, 36, 128, 350, 153, CREAM, radius=15, stroke=PINK)
+    image_card(c, hero, 42, 134, 338, 141, radius=10)
+    card(c, 400, 128, 176, 153, VIOLET, radius=14, stroke=CYAN)
+    label(c, 413, 152, "OPEN THE PROJECT", 10, MONO, CYAN)
+    label(c, 413, 173, "Roman Rows - P1S.3mf", 9.5, MONO, CREAM)
+    label(c, 413, 196, "P1S / 0.4 mm nozzle", 9.5, MONO, SOFT)
+    label(c, 413, 213, "Textured PEI Plate", 9.5, MONO, SOFT)
+    label(c, 413, 230, "Bambu PLA Basic", 9.5, MONO, SOFT)
+    label(c, 413, 252, "Supports off", 10, MONO, YELLOW)
 
-    label(c, 37, 409, "PRINT THE THREE PLATES", 20, HEAVY, CREAM)
-    for x, team, count, word, spec, tint in (
-        (36, "RED", "9", "PIECES", "0.16 mm / 4 walls", "#9E1D48"),
-        (220, "BLUE", "9", "PIECES", "0.16 mm / 4 walls", "#244EAA"),
-        (404, "BLACK", "4", "RAILS", "0.20 mm / 2 walls", INK),
+    label(c, 36, 314, "PRINT THE THREE PLATES", 19, HEAVY, CREAM)
+    for x, team, count, spec, tint in (
+        (36, "RED", "9 PIECES", "0.16 mm / 4 walls", "#9E1D48"),
+        (220, "BLUE", "9 PIECES", "0.16 mm / 4 walls", "#244EAA"),
+        (404, "BLACK", "4 RAILS", "0.20 mm / 2 walls", INK),
     ):
-        card(c, x, 423, 172, 111, LILAC)
-        label(c, x+15, 446, team, 10, MONO, tint)
-        label(c, x+14, 493, count, 46, HEAVY, tint)
-        label(c, x+51, 488, word, 12, HEAVY, tint)
-        label(c, x+15, 518, spec, 10, MONO)
+        card(c, x, 328, 172, 78, LILAC)
+        label(c, x+13, 349, team, 9, MONO, tint)
+        label(c, x+13, 375, count, 20, HEAVY, tint)
+        label(c, x+13, 394, spec, 9.5, MONO)
+    end = paragraph(c, 36, 428,
+                    "Match the saved colors to your loaded filament in Bambu Studio. Slice one plate at a time.",
+                    540, 11, 14, BODY, CREAM)
+    assert end <= 449
 
-    card(c, 36, 555, 540, 175, "#F1E9FF", stroke=PINK)
-    label(c, 53, 586, "OPEN THE PROJECT", 19, HEAVY)
-    label(c, 53, 610, "Roman Rows - P1S.3mf", 11, MONO, "#53347A")
-    paragraph(c, 53, 637, "Open the file as a project in Bambu Studio. Match red, blue, and black to your loaded filament. Select a plate and slice it.", 293, 11.5, 16)
-    card(c, 370, 578, 184, 129, VIOLET, radius=10, shadow=False)
-    label(c, 383, 600, "SAVED SETUP", 10, MONO, CYAN)
-    for i, value in enumerate(("P1S / 0.4 mm nozzle", "Textured PEI Plate", "Bambu PLA Basic", "Supports off")):
-        label(c, 383, 622+18*i, value, 10, MONO, CREAM if i < 3 else YELLOW)
-
-
-def second_page(c):
-    background(c, 2)
-    label(c, 37, 44, "ASSEMBLY  /  FIT TEST", 11, MONO, CYAN)
-    headline(c, 34, 96, "BUILD THE BOARD", 41)
-    grid_mark(c, 529, 58, 1.75)
-    label(c, 37, 122, "Four rails. One grid.", 15, BOLD, SOFT)
-    card(c, 36, 143, 540, 251, LILAC, stroke=CYAN)
-    art = Image.open(FRAMES / "rail-assembly.png")
-    image_card(c, art, 52, 161, 322, 185)
-    label(c, 53, 369, "VIOLET = UP    CYAN = DOWN", 9.5, MONO, "#53347A")
-
-    for y, heading, copy, tint in (
-        (174, "1  NOTCHES UP", "Lay two rails parallel, with both slots facing up.", "#56339A"),
-        (244, "2  NOTCHES DOWN", "Flip the other two rails and lower them across the first pair.", "#126276"),
-        (314, "3  PRESS FLUSH", "Press the four joints together by hand until the top is level.", INK),
+    card(c, 36, 451, 540, 175, LILAC, stroke=CYAN)
+    image_card(c, Image.open(FRAMES / "rail-assembly.png"), 49, 464, 235, 132)
+    label(c, 50, 613, "VIOLET = UP   CYAN = DOWN", 8.5, MONO, "#53347A")
+    label(c, 301, 478, "BUILD THE BOARD", 16, HEAVY)
+    for y, title, copy, tint in (
+        (498, "1  NOTCHES UP", "Lay two rails parallel with their notches up.", "#56339A"),
+        (537, "2  NOTCHES DOWN", "Flip two rails and lower them across the first pair.", "#126276"),
+        (576, "3  PRESS FLUSH", "Press by hand until the grid sits flat.", INK),
     ):
-        label(c, 388, y+1, heading, 10, MONO, tint)
-        assert paragraph(c, 388, y+20, copy, 163, 10.5, 14) <= y+70
+        label(c, 302, y, title, 9.5, MONO, tint)
+        assert paragraph(c, 302, y+15, copy, 249, 10.2, 12.5) <= y+40
 
-    card(c, 36, 414, 540, 191, CREAM, stroke=PINK)
-    label(c, 53, 445, "TEST THE NEST", 20, HEAVY)
-    end = paragraph(c, 53, 471, "Print one Small, one Medium, and one Large from the STL folder. Put each open base on the bed.", 327, 11.1, 15)
-    end = paragraph(c, 53, end+7, "Drop the Small into the Medium, then both into the Large. Look through the top to see the nested pieces.", 327, 11.1, 15)
-    assert paragraph(c, 53, end+7, "All three P1S plates sliced with supports off. Inspect the sharp opening and check the fit on your printer.", 327, 10.3, 14) < 595
-    top = Image.open(RENDERS / "nested-openings.png")
-    image_card(c, top, 404, 430, 147, 147, radius=9)
-    label(c, 417, 590, "THREE NESTED", 9, MONO, "#53347A")
-
-    card(c, 36, 624, 540, 106, VIOLET, stroke=SOFT)
-    label(c, 53, 650, "PIECE DIMENSIONS", 13, MONO, YELLOW)
-    for x, size, diameter, opening in (
-        (53, "SMALL", 36, 10), (227, "MEDIUM", 44, 13), (401, "LARGE", 52, 16),
-    ):
-        label(c, x, 677, size, 10, MONO, CYAN)
-        label(c, x, 702, f"{diameter} mm body", 13, HEAVY, CREAM)
-        label(c, x, 718, f"{opening} mm opening", 10, BODY, SOFT)
+    card(c, 36, 642, 540, 96, CREAM, stroke=PINK)
+    label(c, 51, 666, "TEST THE NEST", 16, HEAVY)
+    end = paragraph(c, 52, 683,
+                    "Print one of each size open-base down. Nest Small in Medium, then both in Large. Check the fit and the opening edges.",
+                    419, 10.2, 14)
+    assert end <= 724
+    label(c, 52, 723, "BODY 36 / 44 / 52 mm    HOLE 10 / 13 / 16 mm", 8.7, MONO, "#53347A")
+    image_card(c, Image.open(RENDERS / "nested-openings.png"), 485, 651, 77, 77, radius=8)
 
 
 def make_pdf():
     c = Canvas(str(GUIDE), pagesize=letter, pageCompression=1)
     c.setTitle("Roman Rows Print Guide")
     c.setSubject("P1S setup, half-lap board assembly, and nesting fit test")
-    first_page(c)
-    c.showPage()
-    second_page(c)
+    print_page(c)
     c.showPage()
     c.save()
 
