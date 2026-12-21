@@ -11,6 +11,18 @@ blender --background models/studio-template.blend --disable-autoexec \
 
 This writes an editable Blender file and six STLs under **dist/rebuild/**. Add `-- --inspection` to render the nesting and oculus inspection views as well. After verifying a new build, copy its STLs into **dist/STL** to prepare an updated release package.
 
+## Rebuild the player guides
+
+Render the example turn and rail illustration with Blender, then assemble the looping GIF and PDF with Python using Pillow and ReportLab.
+
+```sh
+blender --background models/roman-rows.blend --disable-autoexec \
+  --python-exit-code 1 --python scripts/render_example_turn.py
+python3 scripts/build_visual_guides.py
+```
+
+The Blender frames are written to **dist/example-turn-frames/**. The finished files are **renders/example-turn.gif** and **docs/roman-rows-print-guide.pdf**.
+
 ## Version a release
 
 Use a tag in the form **vMAJOR.MINOR.PATCH**. Start at **v0.1.0**. Bump the patch for corrections and print-profile refinements, the minor version for compatible additions, and the major version for changes that break compatibility with previously printed parts or change the core rules.

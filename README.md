@@ -18,6 +18,12 @@ Play one piece from your reserve. You can place it in any empty square or use it
 - **Medium** can go in an empty square or cover a Small.
 - **Large** can go in an empty square or cover a Small or Medium.
 
+### Example turn
+
+Blue plays a Large over Red's Medium. The red rim is still visible through the opening, and Blue now controls the square.
+
+![Animated example turn showing a blue Large covering a red Medium](renders/example-turn.gif)
+
 ### Win or lose
 
 Win as soon as three of your pieces are visible in a row, column, or diagonal. Only the top piece in each square counts.
@@ -26,4 +32,4 @@ If you start your turn with **no legal move**, you lose. That can happen when yo
 
 **Strategy tip.** Save a Large for later. Playing your biggest pieces early can leave you with smaller pieces and nowhere legal to put them.
 
-[Print guide](docs/print-and-fit.md) · [Build and release guide](docs/build-and-release.md)
+[Print guide (PDF)](docs/roman-rows-print-guide.pdf) · [Technical print settings](docs/print-and-fit.md) · [Build and release guide](docs/build-and-release.md)

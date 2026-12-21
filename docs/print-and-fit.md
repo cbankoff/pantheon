@@ -1,5 +1,7 @@
 # Roman Rows print and fit
 
+[Download the illustrated print guide (PDF)](roman-rows-print-guide.pdf).
+
 | Piece | Body diameter | Vertical opening | Opening as a share of body diameter |
 |---|---:|---:|---:|
 | Small | 36 mm | 10 mm | 27.8% |

@@ -1,5 +1,7 @@
 *.blend binary
 *.png binary
 *.jpg binary
+*.gif binary
+*.pdf binary
 *.py text eol=lf
 *.md text eol=lf
