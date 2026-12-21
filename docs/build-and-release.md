@@ -9,7 +9,19 @@ blender --background models/studio-template.blend --disable-autoexec \
   --python-exit-code 1 --python scripts/build_open_top.py
 ```
 
-This writes an editable Blender file and six STLs under **dist/rebuild/**. Add `-- --inspection` to render the nesting and oculus inspection views as well. After verifying a new build, copy its STLs into **dist/STL** to prepare an updated release package.
+This writes **dist/rebuild/roman-rows.blend** and six files in **dist/rebuild/STL/**. Add `-- --inspection` to render the nesting and oculus inspection views as well.
+
+## Build the three-plate Bambu project
+
+Install Bambu Studio and use its bundled printer, process, and filament profiles. The build was tested with Bambu Studio **02.09.02.65** on macOS.
+
+```sh
+python3 scripts/build_bambu_project.py
+```
+
+The script reads the fresh STLs in **dist/rebuild/STL/**, recreates the red, blue, and black plates, and saves **dist/rebuild/Roman Rows - P1S.3mf**. It reopens and slices the saved project to check the filament assignments, layer heights, and support setting. The build receipt **dist/rebuild/bambu-build.json** records the Git commit, exact input hashes, saved project hash, and printer profile.
+
+If Bambu Studio is installed elsewhere, specify its CLI executable with `--bambu-studio` and its bundled **profiles/BBL/** directory with `--profiles`. [Bambu Studio CLI documentation](https://github.com/bambulab/BambuStudio/wiki/Command-Line-Usage)
 
 ## Rebuild the player guides
 
@@ -29,30 +41,48 @@ Use a tag in the form **vMAJOR.MINOR.PATCH**. Start at **v0.1.0**. Bump the patc
 
 Start from a clean commit on **main**. Verify that every plate slices and that the STLs match the model at that commit.
 
-## Build the ZIP
+## Build the versioned ZIP
 
-Place the six verified STLs in **dist/STL** and **Roman Rows - P1S.3mf** in **dist/roman-rows-print-files/**. Run these commands from the repository root, changing the tag for each release.
+After running both builders at the release commit, set the tag name and package the verified output.
 
 ```sh
 tag=v0.1.0
-python3 scripts/package_prints.py --include-bambu
-cp dist/roman-rows-print-files.zip "dist/roman-rows-${tag}.zip"
+python3 scripts/package_prints.py --include-bambu --version "$tag"
 unzip -t "dist/roman-rows-${tag}.zip"
+(cd dist && shasum -a 256 -c "roman-rows-${tag}.zip.sha256")
 ```
 
-The ZIP opens to one P1S project at the root, beside **STL/** and the print notes. The project has separate red, blue, and black plates. Run the packager without `--include-bambu` for a separate STL-only download.
+The packager checks that the current source commit, all six STL hashes, and the P1S file hash match the build receipt. It writes three release files:
+
+| File | Purpose |
+|---|---|
+| `roman-rows-v0.1.0.zip` | Editable P1S project at the ZIP root, with the raw files in **STL/** and the print notes alongside them. |
+| `roman-rows-v0.1.0.zip.sha256` | SHA-256 checksum for verifying the downloaded ZIP. |
+| `roman-rows-v0.1.0-manifest.json` | Source commit, Bambu Studio version, saved P1S profile and per-plate settings, and SHA-256 checksums for the ZIP and its geometry. |
+
+Use the manifest's commit and Bambu Studio version to recreate the same setup. Bambu Studio can assign new IDs and timestamps when it saves a project. The ZIP checksum verifies the bytes of that particular release.
+
+For a local bundle from **dist/STL/**, run the packager without `--version`. Add `--include-bambu` to include the existing local P1S project under **dist/roman-rows-print-files/**.
 
 ## Send the ZIP to GitHub Releases
 
-Create and push the annotated tag from the same commit used to build the ZIP. The ZIP is a release attachment.
+Tag the source commit recorded in the manifest. Upload the ZIP, checksum, and manifest together.
 
 ```sh
-git tag -a "$tag" -m "Roman Rows $tag"
-git push origin "$tag"
-gh release create "$tag" "dist/roman-rows-${tag}.zip"   --repo cbankoff/pantheon --verify-tag --draft   --title "Roman Rows $tag" --generate-notes
+commit=$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["source_commit"])' \
+  "dist/roman-rows-${tag}-manifest.json")
+git tag -a "$tag" "$commit" -m "Roman Rows $tag"
+git push origin "refs/tags/$tag"
+
+gh release create "$tag" \
+  "dist/roman-rows-${tag}.zip" \
+  "dist/roman-rows-${tag}.zip.sha256" \
+  "dist/roman-rows-${tag}-manifest.json" \
+  --repo cbankoff/pantheon --verify-tag --draft \
+  --title "Roman Rows $tag" --generate-notes
 ```
 
-Review the draft on [GitHub Releases](https://github.com/cbankoff/pantheon/releases), summarize the changes, and publish it when the ZIP is ready for download. The GitHub CLI account needs write access to the repository to upload a release asset. You can also create the draft and attach the ZIP through GitHub’s web interface using the same pushed tag. [GitHub release documentation](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository)
+Review the draft on [GitHub Releases](https://github.com/cbankoff/pantheon/releases), confirm the three attachments, and publish when ready. The GitHub CLI account needs write access to upload release files. You can also create the draft and attach the same files through the GitHub web interface using the pushed tag. [GitHub release documentation](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository)
 
 ## Project layout
 

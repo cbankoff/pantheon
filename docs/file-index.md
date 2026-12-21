@@ -39,7 +39,8 @@ All paths are relative to the repository root. Use the file links to open the tr
 | [Product cameras](../scripts/product_cameras.py) | `scripts/product_cameras.py` | Sets up and renders the detail, three-quarter, and high overview cameras. |
 | [Example-turn renderer](../scripts/render_example_turn.py) | `scripts/render_example_turn.py` | Creates the Blender keyframes and renders the example turn and exploded rail diagram. |
 | [Visual guide builder](../scripts/build_visual_guides.py) | `scripts/build_visual_guides.py` | Assembles the rendered frames into the GIF and lays out the one-page PDF. |
-| [Print packager](../scripts/package_prints.py) | `scripts/package_prints.py` | Builds an STL ZIP or a combined print ZIP with the editable three-plate P1S project. |
+| [Bambu project builder](../scripts/build_bambu_project.py) | `scripts/build_bambu_project.py` | Recreates the three P1S plates from STLs, slices the saved project, and records the build inputs and printer profile. |
+| [Print packager](../scripts/package_prints.py) | `scripts/package_prints.py` | Builds print ZIPs. For a versioned release, it checks the build receipt and writes the ZIP checksum and release manifest. |
 
 ## Git configuration
 
@@ -63,3 +64,7 @@ Generated files live in `dist/`. Published downloads go on [GitHub Releases](htt
 | `dist/STL/plate_4_board_sticks.stl` | Layout of all four rails. |
 | `dist/roman-rows-print-files.zip` | Combined download with the P1S project, six STLs, and print notes. |
 | `dist/roman-rows-stls.zip` | Raw STL download with the print notes. |
+| `dist/rebuild/bambu-build.json` | Verification receipt for the rebuilt P1S project, its input STLs, and its source commit. |
+| `dist/roman-rows-vMAJOR.MINOR.PATCH.zip` | Versioned release bundle built from the verified rebuild. |
+| `dist/roman-rows-vMAJOR.MINOR.PATCH.zip.sha256` | SHA-256 checksum of the versioned ZIP. |
+| `dist/roman-rows-vMAJOR.MINOR.PATCH-manifest.json` | Release provenance with source commit, printer profile, and checksums. |
