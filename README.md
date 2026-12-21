@@ -1,12 +1,12 @@
-# Nesting Tic-Tac-Toe
+# Roman Rows
 
-A two-player FDM-printable game with three sizes of nesting pieces and a hand-assembled half-lap grid. Larger pieces can cover smaller ones in the same square. Circular openings at the top let players see the nested pieces from above.
+Roman Rows is a two-player game like tic-tac-toe. Larger pieces can cover smaller ones. Get three visible pieces in a row to win.
 
 ![Red and blue open-top nesting pieces around a black board](renders/midgame.png)
 
 ## Print the set
 
-Download the STL ZIP from [Releases](https://github.com/cbankoff/pantheon/releases). In the local project folder, the ready-to-print files are in **dist/STL**.
+The print bundle includes editable Bambu Studio projects for the A1 mini 0.4 mm nozzle and raw STLs. Look under [Releases](https://github.com/cbankoff/pantheon/releases) for published bundles. Local copies are in **dist/Bambu Studio** and **dist/STL**.
 
 | File | Quantity | Settings |
 |---|---|---|
@@ -21,4 +21,4 @@ Each player plate has three Small, three Medium, and three Large pieces. It occu
 - [Print settings and fit notes](docs/print-and-fit.md)
 - [Build and release guide](docs/build-and-release.md)
 
-Open the [Blender model](models/nesting-tic-tac-toe.blend) to see the assembled game, print plates, or nested pieces.
+Open the [Blender model](models/roman-rows.blend) to see the assembled game, print plates, or nested pieces.

@@ -365,7 +365,7 @@ def main():
                 space.region_3d.view_location = (24, 0, 10)
                 space.region_3d.view_perspective = "ORTHO"
     bpy.context.preferences.filepaths.save_version = 0
-    bpy.ops.wm.save_as_mainfile(filepath=str(OUTPUT / "Nesting Tic-Tac-Toe.blend"), compress=True)
+    bpy.ops.wm.save_as_mainfile(filepath=str(OUTPUT / "studio-template.blend"), compress=True)
     if "--render-preview" in sys.argv:
         bpy.ops.render.render(write_still=True)
 

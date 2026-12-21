@@ -267,7 +267,7 @@ def main():
             bpy.data.meshes.remove(mesh)
     assembly.render.filepath = "//midgame.png"
     bpy.context.preferences.filepaths.save_version = 0
-    bpy.ops.wm.save_as_mainfile(filepath=str(OUTPUT / "nesting-tic-tac-toe.blend"), compress=True)
+    bpy.ops.wm.save_as_mainfile(filepath=str(OUTPUT / "roman-rows.blend"), compress=True)
     if "--inspection" in sys.argv:
         bpy.context.window.scene = inspection
         bpy.ops.render.render(write_still=True)

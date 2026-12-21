@@ -1,4 +1,4 @@
-# Nesting Tic-Tac-Toe rules
+# Roman Rows rules
 
 ## Set up
 

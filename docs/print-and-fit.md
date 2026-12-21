@@ -1,4 +1,4 @@
-# Open-top oculus prototype
+# Roman Rows print and fit
 
 | Piece | Body diameter | Vertical opening | Opening as a share of body diameter |
 |---|---:|---:|---:|
@@ -8,7 +8,11 @@
 
 The openings are Exact Boolean cuts through the hemispherical dome. Each opening has a straight vertical wall up to the spherical surface. Inside, each roof tapers at up to 42° from vertical and ends at the opening. In the Blender file, open **Nesting Inspection** to inspect the three stacked rims from above. The sharp line where the dome meets the bore tapers below the nominal 2.0 mm wall threshold locally. This is the edge to inspect on a test print.
 
-## Printing
+## Bambu Studio projects
+
+Open the **Roman Rows - Player Pieces - A1 Mini.3mf** project to print one set in red and another in blue. Use **Roman Rows - Board Sticks - A1 Mini.3mf** for the black rails. Both projects use Generic PLA and the A1 mini 0.4 mm nozzle profile. The player project has 0.16 mm layers, four walls, and 15% infill. The board project has 0.20 mm layers. Supports are off in both.
+
+## Raw STLs
 
 - For the first fit test, print one each of **piece_small.stl**, **piece_medium.stl**, and **piece_large.stl** with the open bases on the bed. Start with a 0.4 mm nozzle, 0.16 mm layers, four walls, 15% infill, and supports off.
 - For the full set, print **plate_one_player_9_pieces.stl** once per player color. It contains three of each size in a 164 × 140 mm layout.
