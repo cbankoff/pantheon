@@ -1,0 +1,11 @@
+# Local exports, release packages, and earlier iterations
+/dist/
+/archive/
+
+# Blender backups and caches
+*.blend[0-9]*
+__pycache__/
+*.py[cod]
+
+# Machine-local files
+.DS_Store
