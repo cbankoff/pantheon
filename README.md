@@ -32,4 +32,4 @@ If you start your turn with **no legal move**, you lose. That can happen when yo
 
 **Strategy tip.** Save a Large for later. Playing your biggest pieces early can leave you with smaller pieces and nowhere legal to put them.
 
-[Print guide (PDF)](docs/roman-rows-print-guide.pdf) · [Technical print settings](docs/print-and-fit.md) · [Build and release guide](docs/build-and-release.md)
+[Print guide (PDF)](docs/roman-rows-print-guide.pdf) · [Technical print settings](docs/print-and-fit.md) · [Build and release guide](docs/build-and-release.md) · [File index](docs/file-index.md)

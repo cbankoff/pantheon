@@ -56,6 +56,8 @@ Review the draft on [GitHub Releases](https://github.com/cbankoff/pantheon/relea
 
 ## Project layout
 
+See the [file index](file-index.md) for the complete list of project files.
+
 - [models/roman-rows.blend](../models/roman-rows.blend) is the approved model. Open **Assembled Preview**, **Print Plates**, or **Nesting Inspection** from Blender’s scene dropdown.
 - [models/studio-template.blend](../models/studio-template.blend) is the source scene for the geometry builder and contains the studio, materials, cameras, and assembly layout.
 - [scripts/](../scripts/) contains the Blender geometry, studio, and camera scripts plus the print packager.

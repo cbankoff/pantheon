@@ -1,0 +1,65 @@
+# Roman Rows file index
+
+All paths are relative to the repository root. Use the file links to open the tracked files on GitHub.
+
+## Documentation
+
+| File | Repository path | Description |
+|---|---|---|
+| [README](../README.md) | `README.md` | Project front page with the game render, full rules, and animated example turn. |
+| [File index](file-index.md) | `docs/file-index.md` | This list of tracked files and the locations of local print exports. |
+| [Rules link](rules.md) | `docs/rules.md` | Directs readers to the full rules on the project front page. |
+| [One-page print guide](roman-rows-print-guide.pdf) | `docs/roman-rows-print-guide.pdf` | Illustrated US Letter PDF covering the P1S plates, board assembly, and nesting fit test. |
+| [Print and fit notes](print-and-fit.md) | `docs/print-and-fit.md` | Detailed P1S settings, STL orientations, part dimensions, and fit checks. |
+| [Build and release guide](build-and-release.md) | `docs/build-and-release.md` | Instructions for regenerating the Blender model and guides, versioning, creating a ZIP, and uploading it to GitHub Releases. |
+
+## Blender files
+
+| File | Repository path | Description |
+|---|---|---|
+| [Roman Rows](../models/roman-rows.blend) | `models/roman-rows.blend` | Approved open-top model with the midgame setup, print plates, and nested-piece inspection scene. |
+| [Studio template](../models/studio-template.blend) | `models/studio-template.blend` | Input scene for rebuilding the approved model, with the assembly layout, materials, lights, and cameras. |
+
+## Renders and animation
+
+| File | Repository path | Description |
+|---|---|---|
+| [Midgame render](../renders/midgame.png) | `renders/midgame.png` | Three-quarter product view of the red and blue pieces and black board. |
+| [Example turn](../renders/example-turn.gif) | `renders/example-turn.gif` | Looping Blender render of a blue Large covering a red Medium and taking control of the center. |
+| [Nested openings](../renders/nested-openings.png) | `renders/nested-openings.png` | Top-down view showing the rims of all three pieces in one stack. |
+| [Oculus detail](../renders/oculus-detail.png) | `renders/oculus-detail.png` | Close-up of the spherical dome and straight cylindrical opening. |
+
+## Build scripts
+
+| File | Repository path | Description |
+|---|---|---|
+| [Open-top builder](../scripts/build_open_top.py) | `scripts/build_open_top.py` | Generates the approved open-top shells and wider board from the studio template, then exports the Blender model and six STLs. |
+| [Base geometry builder](../scripts/build_set.py) | `scripts/build_set.py` | Creates the base studio scene and provides shared geometry and STL export functions. |
+| [Studio setup](../scripts/studio_render.py) | `scripts/studio_render.py` | Configures the product materials, lighting, and white studio backdrop. |
+| [Product cameras](../scripts/product_cameras.py) | `scripts/product_cameras.py` | Sets up and renders the detail, three-quarter, and high overview cameras. |
+| [Example-turn renderer](../scripts/render_example_turn.py) | `scripts/render_example_turn.py` | Creates the Blender keyframes and renders the example turn and exploded rail diagram. |
+| [Visual guide builder](../scripts/build_visual_guides.py) | `scripts/build_visual_guides.py` | Assembles the rendered frames into the GIF and lays out the one-page PDF. |
+| [Print packager](../scripts/package_prints.py) | `scripts/package_prints.py` | Builds an STL ZIP or a combined print ZIP with the editable three-plate P1S project. |
+
+## Git configuration
+
+| File | Repository path | Description |
+|---|---|---|
+| [Git attributes](../.gitattributes) | `.gitattributes` | Marks Blender and media files as binary and sets line endings for text files. |
+| [Git ignore rules](../.gitignore) | `.gitignore` | Excludes local exports, legacy iterations, Blender backups, and machine-generated cache files. |
+
+## Local print exports
+
+Generated files live in `dist/`. Published downloads go on [GitHub Releases](https://github.com/cbankoff/pantheon/releases). See the [build and release guide](build-and-release.md) for the packaging steps.
+
+| Local path | Description |
+|---|---|
+| `dist/roman-rows-print-files/Roman Rows - P1S.3mf` | Editable Bambu Studio project with a red player plate, a blue player plate, and a black board plate. |
+| `dist/STL/piece_small.stl` | Single Small piece for a test print or replacement. |
+| `dist/STL/piece_medium.stl` | Single Medium piece for a test print or replacement. |
+| `dist/STL/piece_large.stl` | Single Large piece for a test print or replacement. |
+| `dist/STL/board_stick.stl` | Single board rail. |
+| `dist/STL/plate_one_player_9_pieces.stl` | Layout of nine pieces for one player color. |
+| `dist/STL/plate_4_board_sticks.stl` | Layout of all four rails. |
+| `dist/roman-rows-print-files.zip` | Combined download with the P1S project, six STLs, and print notes. |
+| `dist/roman-rows-stls.zip` | Raw STL download with the print notes. |
