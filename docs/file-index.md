@@ -1,5 +1,7 @@
 # Roman Rows file index
 
+![](../renders/roman-rows-divider.png)
+
 All paths are relative to the repository root. Use the file links to open the tracked files on GitHub.
 
 ## Documentation
@@ -25,6 +27,8 @@ All paths are relative to the repository root. Use the file links to open the tr
 | File | Repository path | Description |
 |---|---|---|
 | [Midgame render](../renders/midgame.png) | `renders/midgame.png` | Three-quarter product view of the red and blue pieces and black board. |
+| [Overview illustration](../renders/roman-rows-overview.jpg) | `renders/roman-rows-overview.jpg` | Framed midgame render for the project front page. |
+| [Document divider](../renders/roman-rows-divider.png) | `renders/roman-rows-divider.png` | Ornament shared by the Markdown guides. |
 | [Example turn](../renders/example-turn.gif) | `renders/example-turn.gif` | Looping Blender render of a blue Large covering a red Medium and taking control of the center. |
 | [Nested openings](../renders/nested-openings.png) | `renders/nested-openings.png` | Top-down view showing the rims of all three pieces in one stack. |
 | [Oculus detail](../renders/oculus-detail.png) | `renders/oculus-detail.png` | Close-up of the spherical dome and straight cylindrical opening. |
@@ -38,7 +42,7 @@ All paths are relative to the repository root. Use the file links to open the tr
 | [Studio setup](../scripts/studio_render.py) | `scripts/studio_render.py` | Configures the product materials, lighting, and white studio backdrop. |
 | [Product cameras](../scripts/product_cameras.py) | `scripts/product_cameras.py` | Sets up and renders the detail, three-quarter, and high overview cameras. |
 | [Example-turn renderer](../scripts/render_example_turn.py) | `scripts/render_example_turn.py` | Creates the Blender keyframes and renders the example turn and exploded rail diagram. |
-| [Visual guide builder](../scripts/build_visual_guides.py) | `scripts/build_visual_guides.py` | Assembles the rendered frames into the GIF and lays out the one-page PDF. |
+| [Visual guide builder](../scripts/build_visual_guides.py) | `scripts/build_visual_guides.py` | Builds the example-turn GIF, one-page PDF, and Markdown artwork. |
 | [Bambu project builder](../scripts/build_bambu_project.py) | `scripts/build_bambu_project.py` | Recreates the three P1S plates from STLs, slices the saved project, and records the build inputs and printer profile. |
 | [Print packager](../scripts/package_prints.py) | `scripts/package_prints.py` | Builds print ZIPs. For a versioned release, it checks the build receipt and writes the ZIP checksum and release manifest. |
 

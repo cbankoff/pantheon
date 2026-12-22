@@ -1,5 +1,7 @@
 # Build and release Roman Rows
 
+![](../renders/roman-rows-divider.png)
+
 ## Regenerate the model
 
 Run with Blender 5.2 from the repository root. On macOS, use `/Applications/Blender.app/Contents/MacOS/Blender` in place of `blender` if needed.
@@ -25,7 +27,7 @@ If Bambu Studio is installed elsewhere, specify its CLI executable with `--bambu
 
 ## Rebuild the player guides
 
-Render the example turn and rail illustration with Blender, then assemble the looping GIF and PDF with Python using Pillow and ReportLab.
+Render the example turn and rail illustration with Blender, then build the looping GIF, PDF, and Markdown artwork with Python using Pillow and ReportLab.
 
 ```sh
 blender --background models/roman-rows.blend --disable-autoexec \
@@ -33,7 +35,7 @@ blender --background models/roman-rows.blend --disable-autoexec \
 python3 scripts/build_visual_guides.py
 ```
 
-The Blender frames are written to **dist/example-turn-frames/**. The finished files are **renders/example-turn.gif** and **docs/roman-rows-print-guide.pdf**.
+The Blender frames are written to **dist/example-turn-frames/**. The visual guide script writes **docs/roman-rows-print-guide.pdf**, **renders/example-turn.gif**, **renders/roman-rows-overview.jpg**, and **renders/roman-rows-divider.png**.
 
 ## Version a release
 

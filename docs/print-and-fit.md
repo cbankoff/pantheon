@@ -1,5 +1,7 @@
 # Roman Rows print and fit
 
+![](../renders/roman-rows-divider.png)
+
 [Download the illustrated print guide (PDF)](roman-rows-print-guide.pdf).
 
 | Piece | Body diameter | Vertical opening | Opening as a share of body diameter |
