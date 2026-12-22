@@ -8,6 +8,7 @@ from mathutils import Vector
 ROOT = Path(__file__).resolve().parents[1]
 FRAMES = ROOT / "dist" / "example-turn-frames"
 FRAME_START, FRAME_END = 10, 46
+RESERVE_X = 148
 
 
 def material(name, color):
@@ -21,8 +22,10 @@ def duplicate(scene, source, name, location, paint=None):
     obj = bpy.data.objects.new(name, original.data)
     scene.collection.objects.link(obj)
     obj.location = location
-    obj.material_slots[0].link = "OBJECT"
-    obj.material_slots[0].material = paint or original.material_slots[0].material
+    obj.rotation_euler = original.rotation_euler
+    for slot, source_slot in zip(obj.material_slots, original.material_slots):
+        slot.link = "OBJECT"
+        slot.material = paint or source_slot.material
     return obj
 
 
@@ -71,12 +74,11 @@ def new_stage(name, width, height, floor_color):
 
 
 def rails(scene, raised=0, base_paint=None, cross_paint=None):
-    for index, y in enumerate((-32, 32), 1):
-        name = f"Rail {index} • slots up"
-        duplicate(scene, name, name + " demo", (0, y, 0), base_paint)
-    for index, x in enumerate((-32, 32), 3):
-        name = f"Rail {index} • slots down"
-        duplicate(scene, name, name + " demo", (x, 0, raised), cross_paint)
+    for source in bpy.data.collections["Half-lap grid"].objects:
+        x, y, z = source.location
+        upper = "slots down" in source.name
+        duplicate(scene, source.name, source.name + " demo",
+                  (x, y, z + raised if upper else z), cross_paint if upper else base_paint)
 
 
 def ease(value):
@@ -86,9 +88,9 @@ def ease(value):
 
 def turn_position(frame):
     if frame <= 20:
-        return (112, 0, 59 * ease((frame-10) / 10))
+        return (RESERVE_X, 0, 59 * ease((frame-10) / 10))
     if frame <= 33:
-        return (112 * (1-ease((frame-20) / 13)), 0, 59)
+        return (RESERVE_X * (1-ease((frame-20) / 13)), 0, 59)
     return (0, 0, 59 * (1-ease((frame-33) / 13)))
 
 
@@ -103,11 +105,11 @@ def main():
     turn = new_stage("Roman Rows example turn", 640, 370, (0.59, 0.53, 0.83))
     rails(turn)
     red = duplicate(turn, "Paprika • medium 1", "Red Medium on the center square", (0, 0, 0))
-    duplicate(turn, "Ocean • small 1", "Blue Small in play", (-58, 59, 0))
-    duplicate(turn, "Paprika • small 1", "Red Small in play", (-64, -64, 0))
+    duplicate(turn, "Ocean • small 1", "Blue Small in play", (-97, 92, 0))
+    duplicate(turn, "Paprika • small 1", "Red Small in play", (-94, -93, 0))
     blue = duplicate(turn, "Ocean • large 1", "Blue Large from the reserve", turn_position(FRAME_START))
-    hero = camera(turn, "Readable board view", (37, -158, 420), (9, 2, 19), 286)
-    side = camera(turn, "Side contact check", (105, -200, 100), (10, 0, 20), 245)
+    hero = camera(turn, "Readable board view", (45, -250, 395), (23, 4, 19), 378)
+    side = camera(turn, "Side contact check", (140, -230, 130), (18, 0, 20), 335)
     turn.camera = hero
     turn.frame_start, turn.frame_end = FRAME_START, FRAME_END
     red_top = max(v.co.z for v in red.data.vertices)
@@ -116,7 +118,7 @@ def main():
         blue.keyframe_insert(data_path="location", frame=frame)
         x, y, z = blue.location
         assert z >= 0 and y == 0
-        if 0 < x < 112:
+        if 0 < x < RESERVE_X:
             assert z > red_top + 4
     assert turn_position(FRAME_END) == (0, 0, 0)
 
@@ -132,7 +134,7 @@ def main():
     assembly = new_stage("Rail assembly diagram", 760, 430, (0.64, 0.57, 0.86))
     rails(assembly, raised=32, base_paint=material("Slots up • violet", (0.12, 0.05, 0.42)),
           cross_paint=material("Slots down • cyan", (0.015, 0.52, 0.7)))
-    camera(assembly, "Exploded rails", (145, -220, 210), (0, 0, 21), 248)
+    camera(assembly, "Exploded rails", (140, -255, 190), (0, 0, 24), 335)
     write_frame(assembly, FRAMES / "rail-assembly.png")
     print("Rendered original Roman Rows geometry.", flush=True)
 

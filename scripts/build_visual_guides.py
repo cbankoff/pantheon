@@ -115,8 +115,9 @@ def make_markdown_art():
     draw.rectangle((15, 15, 1184, 509), outline=OCHRE, width=2)
     draw.rectangle((22, 22, 1177, 502), outline=RULE)
     with Image.open(RENDERS / "midgame.png") as source:
-        image = studio_plate(source.crop((0, 150, source.width, 810)))
-    cover.paste(ImageOps.fit(image, (1128, 430), Image.Resampling.LANCZOS), (36, 40))
+        image = studio_plate(source)
+    cover.paste(ImageOps.fit(image, (1128, 430), Image.Resampling.LANCZOS,
+                             centering=(.5, .62)), (36, 40))
     draw.rectangle((35, 39, 1164, 470), outline=OCHRE)
     ornament(draw, 160, 1040, 486)
     cover.save(RENDERS / "roman-rows-overview.jpg", quality=93, optimize=True)
@@ -265,7 +266,7 @@ def print_page(c):
     line(c, 39, 132, 573, 132)
 
     with Image.open(RENDERS / "midgame.png") as hero:
-        illustration(c, studio_plate(hero.crop((0, 150, hero.width, 810))), 39, 145, 351, 145)
+        illustration(c, studio_plate(hero), 39, 145, 351, 145)
     rectangle(c, 404, 145, 169, 145, OCHRE, PANEL)
     rectangle(c, 408, 149, 161, 137)
     label(c, 418, 168, "OPEN THE PROJECT", 9.3, BOLD, TERRACOTTA, tracking=1)
@@ -280,7 +281,7 @@ def print_page(c):
     for x, team, count, spec, color in (
         (39, "RED", "9 pieces", "0.16 mm / 4 walls", TERRACOTTA),
         (217, "BLUE", "9 pieces", "0.16 mm / 4 walls", BLUE),
-        (395, "BLACK", "4 rails", "0.20 mm / 2 walls", INK),
+        (395, "STONE", "4 rails", "0.16 mm / 3 walls", INK),
     ):
         rectangle(c, x, 330, 178, 71, fill=PANEL)
         label(c, x + 13, 348, team, 9.5, BOLD, color, tracking=1.4)
@@ -295,12 +296,12 @@ def print_page(c):
     label(c, 39, 473, "Build the board", 23, BOLD)
     with Image.open(FRAMES / "rail-assembly.png") as source:
         illustration(c, assembly_plate(source.convert("RGB")), 39, 485, 230, 130)
-    label(c, 40, 630, "Terracotta = up", 10.5, BOLD, TERRACOTTA)
-    label(c, 133, 630, "Olive = down", 10.5, BOLD, OLIVE)
+    label(c, 40, 630, "Terracotta = lower", 10.5, BOLD, TERRACOTTA)
+    label(c, 150, 630, "Olive = upper", 10.5, BOLD, OLIVE)
     for y, numeral, title, copy, color in (
-        (495, "I", "Notches up", "Lay two rails parallel with their notches up.", TERRACOTTA),
-        (545, "II", "Notches down", "Flip two rails and lower them across the first pair.", OLIVE),
-        (595, "III", "Press flush", "Press by hand until the grid sits flat.", INK),
+        (495, "I", "Place the lower pair", "Lay the lower rails parallel, with their peaked joints facing up.", TERRACOTTA),
+        (545, "II", "Place the upper pair", "Set the upper rails across them with their peaked slots facing down.", OLIVE),
+        (595, "III", "Seat the joints", "Turn one rail of each pair end for end, then seat the four joints by hand.", INK),
     ):
         label(c, 286, y, numeral, 10, BOLD, color)
         label(c, 311, y, title, 13, BOLD, color)

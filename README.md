@@ -2,7 +2,7 @@
 
 Roman Rows is a two-player game like tic-tac-toe. Larger pieces can cover smaller ones. The set can be 3D-printed.
 
-![Roman Rows midgame with red and blue pieces on a black grid](renders/roman-rows-overview.jpg)
+![Roman Rows midgame with red and blue pieces on the stacked-stone board](renders/roman-rows-overview.jpg)
 
 ## Rules
 

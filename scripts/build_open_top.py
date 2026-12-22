@@ -5,8 +5,6 @@ from pathlib import Path
 import sys
 
 import bpy
-from bpy_extras.object_utils import world_to_camera_view
-from mathutils import Matrix, Vector
 
 SCRIPTS = Path(__file__).resolve().parent
 OUTPUT = SCRIPTS.parent / "dist" / "rebuild"
@@ -21,19 +19,19 @@ SHOULDER_LIMIT = radians(42)
 INNER_BLEND_RADIUS = 4.2
 ROOF_SKIN = 3.1
 TOP_OPENINGS = {"small": 10, "medium": 13, "large": 16}
-BOARD_OFFSET_X = 162
 
 
-def original_helpers():
-    spec = importlib.util.spec_from_file_location("closed_set_helpers", SOURCE)
+def load_script(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    module.OUTPUT = OUTPUT
-    module.PITCH = PITCH
     return module
 
 
-build = original_helpers()
+build = load_script("closed_set_helpers", SOURCE)
+build.OUTPUT = OUTPUT
+build.PITCH = PITCH
+stone = load_script("stone_board", SCRIPTS / "build_stone_board.py")
 
 
 def cutter_mesh(size, radius, height, rim_z, segments, target):
@@ -108,13 +106,11 @@ def replace_geometry(obj, data):
         slot.material = mat
 
 
-def change_layout(entries, straight_rail):
+def change_layout(entries):
     entries["small"].data.materials.append(bpy.data.objects["piece_small"].data.materials[0])
     entries["medium"].data.materials.append(entries["small"].data.materials[0])
     entries["large"].data.materials.append(entries["small"].data.materials[0])
-    straight_rail.data.materials.append(bpy.data.objects["board_stick"].data.materials[0])
     player = bpy.data.collections[build.PLAYER_PLATE_NAME]
-    board = bpy.data.collections["plate_4_board_sticks"]
     for size, template in entries.items():
         for i, x in enumerate(PIECE_X, 1):
             name = "piece_" + size + ("" if i == 1 else f"_{i:02}")
@@ -127,16 +123,6 @@ def change_layout(entries, straight_rail):
                 obj[key] = value
         build.export_stl("piece_" + size, [template])
     build.export_stl(player.name, player.objects)
-    for i, y in enumerate((-18, -6, 6, 18), 1):
-        obj = board.objects["board_stick" if i == 1 else f"board_stick_{i:02}"]
-        replace_geometry(obj, straight_rail.data)
-        obj.location = (0, y, 0)
-        for key, value in straight_rail.items():
-            obj[key] = value
-    build.export_stl("board_stick", [straight_rail])
-    build.export_stl(board.name, board.objects)
-    for obj in board.objects:
-        obj.location.x += BOARD_OFFSET_X
 
 
 def clear_reserve_pieces(positions):
@@ -159,21 +145,7 @@ def clear_reserve_pieces(positions):
             if abs(x) > PITCH else (x, y) for key, (x, y) in positions.items()}
 
 
-def change_assembly(entries, straight_rail):
-    rails = bpy.data.collections["Half-lap grid"]
-    flip = Matrix(((0, 1, 0, 0), (1, 0, 0, 0), (0, 0, -1, build.STICK_HEIGHT), (0, 0, 0, 1)))
-    crossed = straight_rail.data.copy()
-    crossed.name = "Open Top • Crossed rail"
-    crossed.transform(flip)
-    for i, y in enumerate((-PITCH/2, PITCH/2), 1):
-        rail = rails.objects[f"Rail {i} • slots up"]
-        replace_geometry(rail, straight_rail.data)
-        rail.location = (0, y, 0)
-    for i, x in enumerate((-PITCH/2, PITCH/2), 3):
-        rail = rails.objects[f"Rail {i} • slots down"]
-        replace_geometry(rail, crossed)
-        rail.location = (x, 0, 0)
-
+def change_assembly(entries):
     build.PIECES = SPECS
     build.RESERVE_ROWS = (-RESERVE_PITCH, 0, RESERVE_PITCH)
     build.MIDGAME = {
@@ -185,22 +157,6 @@ def change_assembly(entries, straight_rail):
         obj = bpy.data.collections[player].objects[f"{player} • {size} {i}"]
         replace_geometry(obj, entries[size].data)
         obj.location = (x, y, 0)
-
-
-def reframe_assembly(scene):
-    bpy.context.view_layer.update()
-    game = bpy.data.collections["Assembled Preview"].all_objects
-    corners = [obj.matrix_world @ Vector(co) for obj in game for co in obj.bound_box]
-    for cam in scene.objects:
-        if cam.type != "CAMERA" or cam.name == "Kid POV • Board Detail":
-            continue
-        projected = [world_to_camera_view(scene, cam, corner) for corner in corners]
-        x, y = [v.x for v in projected], [v.y for v in projected]
-        factor = min(0.86 / (max(x)-min(x)), 0.84 / (max(y)-min(y)), 1)
-        if cam.data.type == "ORTHO":
-            cam.data.ortho_scale /= factor
-        else:
-            cam.data.lens *= factor
 
 
 def add_nesting_inspection(assembly, entries):
@@ -252,12 +208,11 @@ def main():
     work = build.collection(plates.collection, "Temporary geometry sources")
     entries = {size: ring_shell(size, radius, height, grooves, work)
                for size, radius, height, grooves in SPECS}
-    straight_rail = build.finish_stick(work)
     bpy.context.view_layer.update()
-    change_layout(entries, straight_rail)
+    change_layout(entries)
     bpy.context.window.scene = assembly
-    change_assembly(entries, straight_rail)
-    reframe_assembly(assembly)
+    change_assembly(entries)
+    stone_detail = stone.stage_board(OUTPUT)
     inspection = add_nesting_inspection(assembly, entries)
     for obj in list(work.objects):
         build.discard(obj)
@@ -268,6 +223,17 @@ def main():
     assembly.render.filepath = "//midgame.png"
     bpy.context.preferences.filepaths.save_version = 0
     bpy.ops.wm.save_as_mainfile(filepath=str(OUTPUT / "roman-rows.blend"), compress=True)
+    if "--renders" in sys.argv:
+        bpy.ops.render.render(write_still=True)
+        for camera, filename in (
+            ("Kid POV • Board Detail", "kid-pov.png"),
+            ("High overview • 66°", "high-overview.png"),
+        ):
+            assembly.camera = assembly.objects[camera]
+            assembly.render.filepath = "//" + filename
+            bpy.ops.render.render(write_still=True)
+        bpy.context.window.scene = stone_detail
+        bpy.ops.render.render(write_still=True)
     if "--inspection" in sys.argv:
         bpy.context.window.scene = inspection
         bpy.ops.render.render(write_still=True)

@@ -74,12 +74,11 @@ def main():
         parser.error("--version requires --include-bambu for a verified P1S release.")
 
     dist = ROOT / "dist"
-    inputs = REBUILD if args.version else dist
-    files = [(inputs / "STL" / name, Path("STL") / name) for name in STL_NAMES]
+    files = [(REBUILD / "STL" / name, Path("STL") / name) for name in STL_NAMES]
     if args.include_bambu:
-        project_root = REBUILD if args.version else dist / "roman-rows-print-files"
-        files.insert(0, (project_root / PROJECT_NAME, Path(PROJECT_NAME)))
+        files.insert(0, (REBUILD / PROJECT_NAME, Path(PROJECT_NAME)))
     files.append((ROOT / "docs" / "print-and-fit.md", Path("Print and Fit.md")))
+    files.append((ROOT / "docs" / "roman-rows-print-guide.pdf", Path("roman-rows-print-guide.pdf")))
     missing = [str(source.relative_to(ROOT)) for source, _ in files if not source.is_file()]
     if missing:
         parser.error("Missing files: " + ", ".join(missing))

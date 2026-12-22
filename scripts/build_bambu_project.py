@@ -15,21 +15,22 @@ REBUILD = ROOT / "dist" / "rebuild"
 PROJECT_NAME = "Roman Rows - P1S.3mf"
 RECEIPT_NAME = "bambu-build.json"
 STL_NAMES = (
-    "board_stick.stl",
     "piece_small.stl",
     "piece_medium.stl",
     "piece_large.stl",
-    "plate_4_board_sticks.stl",
     "plate_one_player_9_pieces.stl",
+    "stone_board_lower_slots_up.stl",
+    "stone_board_upper_slots_down.stl",
+    "plate_2_lower_2_upper_stone_rails.stl",
 )
 PRINTER = "Bambu Lab P1S 0.4 nozzle"
 PROCESS = "0.16mm High Quality @BBL X1C"  # Bambu's shared preset includes the P1S.
 FILAMENT = "Bambu PLA Basic @BBL P1S 0.4 nozzle"
 BED = "Textured PEI Plate"
 PLATES = (
-    ("Red Player Pieces", "#D42532", 0.16, 4, STL_NAMES[5]),
-    ("Blue Player Pieces", "#235CCC", 0.16, 4, STL_NAMES[5]),
-    ("Black Board Sticks", "#191919", 0.20, 2, STL_NAMES[4]),
+    ("Red Player Pieces", "#D42532", 0.16, 4, "plate_one_player_9_pieces.stl"),
+    ("Blue Player Pieces", "#235CCC", 0.16, 4, "plate_one_player_9_pieces.stl"),
+    ("Stone Board Rails", "#555555", 0.16, 3, "plate_2_lower_2_upper_stone_rails.stl"),
 )
 CORE = "http://schemas.microsoft.com/3dmanufacturing/core/2015/02"
 PRODUCTION = "http://schemas.microsoft.com/3dmanufacturing/production/2015/06"

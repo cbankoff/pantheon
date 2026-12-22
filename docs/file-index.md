@@ -19,14 +19,17 @@ All paths are relative to the repository root. Use the file links to open the tr
 
 | File | Repository path | Description |
 |---|---|---|
-| [Roman Rows](../models/roman-rows.blend) | `models/roman-rows.blend` | Approved open-top model with the midgame setup, print plates, and nested-piece inspection scene. |
+| [Roman Rows](../models/roman-rows.blend) | `models/roman-rows.blend` | Production model with the open-top pieces, 240 mm stone rails, print plates, and inspection scenes. |
 | [Studio template](../models/studio-template.blend) | `models/studio-template.blend` | Input scene for rebuilding the approved model, with the assembly layout, materials, lights, and cameras. |
 
 ## Renders and animation
 
 | File | Repository path | Description |
 |---|---|---|
-| [Midgame render](../renders/midgame.png) | `renders/midgame.png` | Three-quarter product view of the red and blue pieces and black board. |
+| [Midgame render](../renders/midgame.png) | `renders/midgame.png` | Three-quarter view of the red and blue pieces on the stacked-stone board. |
+| [Kid’s-eye view](../renders/kid-pov.png) | `renders/kid-pov.png` | Low close-up across the stone rails and playing pieces. |
+| [High overview](../renders/high-overview.png) | `renders/high-overview.png` | Steep three-quarter view showing the full board and reserves. |
+| [Stone rail detail](../renders/stone-board-detail.png) | `renders/stone-board-detail.png` | Close-up of the staggered capstones and complementary peaked joints. |
 | [Overview illustration](../renders/roman-rows-overview.jpg) | `renders/roman-rows-overview.jpg` | Framed midgame render for the project front page. |
 | [Document divider](../renders/roman-rows-divider.png) | `renders/roman-rows-divider.png` | Ornament shared by the Markdown guides. |
 | [Example turn](../renders/example-turn.gif) | `renders/example-turn.gif` | Looping Blender render of a blue Large covering a red Medium and taking control of the center. |
@@ -37,7 +40,8 @@ All paths are relative to the repository root. Use the file links to open the tr
 
 | File | Repository path | Description |
 |---|---|---|
-| [Open-top builder](../scripts/build_open_top.py) | `scripts/build_open_top.py` | Generates the approved open-top shells and wider board from the studio template, then exports the Blender model and six STLs. |
+| [Open-top builder](../scripts/build_open_top.py) | `scripts/build_open_top.py` | Rebuilds the complete Blender project from the studio template and exports seven STLs. |
+| [Stone rail builder](../scripts/build_stone_board.py) | `scripts/build_stone_board.py` | Models the staggered stone blocks, flat bases, and complementary peaked joints, then exports the board plate. |
 | [Base geometry builder](../scripts/build_set.py) | `scripts/build_set.py` | Creates the base studio scene and provides shared geometry and STL export functions. |
 | [Studio setup](../scripts/studio_render.py) | `scripts/studio_render.py` | Configures the product materials, lighting, and white studio backdrop. |
 | [Product cameras](../scripts/product_cameras.py) | `scripts/product_cameras.py` | Sets up and renders the detail, three-quarter, and high overview cameras. |
@@ -59,15 +63,16 @@ Generated files live in `dist/`. Published downloads go on [GitHub Releases](htt
 
 | Local path | Description |
 |---|---|
-| `dist/roman-rows-print-files/Roman Rows - P1S.3mf` | Editable Bambu Studio project with a red player plate, a blue player plate, and a black board plate. |
-| `dist/STL/piece_small.stl` | Single Small piece for a test print or replacement. |
-| `dist/STL/piece_medium.stl` | Single Medium piece for a test print or replacement. |
-| `dist/STL/piece_large.stl` | Single Large piece for a test print or replacement. |
-| `dist/STL/board_stick.stl` | Single board rail. |
-| `dist/STL/plate_one_player_9_pieces.stl` | Layout of nine pieces for one player color. |
-| `dist/STL/plate_4_board_sticks.stl` | Layout of all four rails. |
-| `dist/roman-rows-print-files.zip` | Combined download with the P1S project, six STLs, and print notes. |
-| `dist/roman-rows-stls.zip` | Raw STL download with the print notes. |
+| `dist/rebuild/Roman Rows - P1S.3mf` | Editable Bambu Studio project with red and blue player plates and a dark gray stone board plate. |
+| `dist/rebuild/STL/piece_small.stl` | Single Small piece for a test print or replacement. |
+| `dist/rebuild/STL/piece_medium.stl` | Single Medium piece for a test print or replacement. |
+| `dist/rebuild/STL/piece_large.stl` | Single Large piece for a test print or replacement. |
+| `dist/rebuild/STL/plate_one_player_9_pieces.stl` | Layout of nine pieces for one player color. |
+| `dist/rebuild/STL/stone_board_lower_slots_up.stl` | Single 240 mm lower rail with upward-facing peaked joints. |
+| `dist/rebuild/STL/stone_board_upper_slots_down.stl` | Single 240 mm upper rail with downward-facing peaked notches. |
+| `dist/rebuild/STL/plate_2_lower_2_upper_stone_rails.stl` | Two upper and two lower rails on one 240 × 74 mm plate. |
+| `dist/roman-rows-print-files.zip` | P1S project, seven STLs, illustrated PDF, and print notes. |
+| `dist/roman-rows-stls.zip` | Raw STL download with the illustrated PDF and print notes. |
 | `dist/rebuild/bambu-build.json` | Verification receipt for the rebuilt P1S project, its input STLs, and its source commit. |
 | `dist/roman-rows-vMAJOR.MINOR.PATCH.zip` | Versioned release bundle built from the verified rebuild. |
 | `dist/roman-rows-vMAJOR.MINOR.PATCH.zip.sha256` | SHA-256 checksum of the versioned ZIP. |
